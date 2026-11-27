@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://toniemo-auto.com/</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://toniemo-auto.com/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://toniemo-auto.com/img/busove-toni-emo-auto.webp</image:loc><image:title>Двата буса на Тони Емо Ауто, мобилен сервиз за гуми</image:title></image:image>
+    <image:image><image:loc>https://toniemo-auto.com/og-image.jpg</image:loc><image:title>Бусът на Тони Емо Ауто, мобилен сервиз за гуми</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://toniemo-auto.com/mobilen-servis-gumi-pernik/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://toniemo-auto.com/img/busove-toni-emo-auto.webp</image:loc><image:title>Буса на Тони Емо Ауто, мобилен сервиз за гуми в Перник</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://toniemo-auto.com/mobilen-servis-gumi-dupnitsa/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://toniemo-auto.com/img/busove-toni-emo-auto.webp</image:loc><image:title>Буса на Тони Емо Ауто, мобилен сервиз за гуми в Дупница</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://toniemo-auto.com/mobilen-servis-gumi-kyustendil/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <image:image><image:loc>https://toniemo-auto.com/img/busove-toni-emo-auto.webp</image:loc><image:title>Буса на Тони Емо Ауто, мобилен сервиз за гуми в Кюстендил</image:title></image:image>
+  </url>
 </urlset>
