@@ -1,0 +1,39 @@
+<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Админ – чат</title>
+<style>body{font:16px system-ui;max-width:640px;margin:auto;padding:12px}button,input{font:inherit;padding:10px}.r{display:block;width:100%;text-align:left;margin:6px 0}.new{font-weight:700;border-left:6px solid #e8a800}p{white-space:pre-wrap;padding:8px;border-radius:8px;background:#8882}.admin{margin-left:20%}form{display:flex;gap:6px}form input{flex:1}[hidden]{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap"><style>body{background:#141414;color:#F5F5F2;font-family:Archivo,"Segoe UI",system-ui,sans-serif;color-scheme:dark}
+h1{font-weight:900;border-bottom:4px solid #FFC400;padding-bottom:10px}
+button{background:#FFC400;color:#111;border:0;border-radius:999px;font-weight:800;cursor:pointer;margin:2px}
+input{background:#1B1B1B;color:#F5F5F2;border:1px solid #333;border-radius:12px}
+:focus-visible{outline:3px solid #fff}a{color:#FFC400}
+.r{background:#1B1B1B;color:#F5F5F2;border:1px solid #333;border-radius:14px}.r.new{border-left:8px solid #FFC400}
+p{background:#1B1B1B;border-radius:14px}p.admin{background:#FFC400;color:#111}#bar,#quick,.demo{background:none;padding:0}</style>
+<h1>ТОНИ ЕМО АУТО – админ</h1>
+<form id="lg"><input id="key" type="password" placeholder="Парола" required><button>Вход</button></form>
+<p id="bar"><button id="tc">Чатове</button> <button id="tv">Посетители</button> <input id="q" placeholder="Търси IP, град, текст"></p>
+<div id="list"></div>
+<div id="one" hidden><button id="back">← Назад</button> <button id="del">Изтрий</button><div id="log"></div><p id="quick"></p><form id="rf"><input id="t" placeholder="Отговор…" maxlength="1000"><button>Изпрати</button></form></div>
+<script>
+var $=function(i){return document.getElementById(i)},K=sessionStorage.getItem('k'),sid=null,tab='c',seen=0;
+function api(q,o){o=o||{};o.headers={Authorization:'Bearer '+encodeURIComponent(K)};return fetch('/api/admin'+q,o).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+function time(a){return new Date(a).toLocaleString('bg-BG')}
+function load(){if(!K)return;if(!sid&&tab==='v'){visits();return}var s=sid;api(s?'?sid='+s:'').then(function(d){if(s!==sid)return;$('lg').hidden=true;$('list').hidden=!!s;$('one').hidden=!s;
+var box=$(s?'log':'list');box.textContent='';var n=0;
+if(!s&&d[0]&&d[0].who==='user'){if(seen&&d[0].at>seen)beep();seen=Math.max(seen,d[0].at)}d.forEach(function(m){if(s)box.appendChild(el('p',m.who,m.text+'\n'+time(m.at)));else{var w=m.who==='user';n+=w;var b=el('button','r'+(w?' new':''),time(m.at)+' — '+m.text);b.onclick=function(){sid=m.sid;load()};box.appendChild(b)}});filter();
+if(!s){document.title=(n?'('+n+') ':'')+'Админ – чат';if(!d.length)box.textContent='Още няма съобщения.'}}).catch(function(c){if(c===401){K=null;sessionStorage.removeItem('k');$('lg').hidden=false;alert('Грешна парола')}})}
+$('lg').onsubmit=function(e){e.preventDefault();K=$('key').value;sessionStorage.setItem('k',K);load()};
+$('back').onclick=function(){sid=null;load()};
+$('del').onclick=function(){if(confirm('Да изтрия ли разговора?'))api('?sid='+sid,{method:'DELETE'}).then(function(){sid=null;load()})};
+$('rf').onsubmit=function(e){e.preventDefault();var t=$('t').value;api('',{method:'POST',body:JSON.stringify({sid:sid,text:t})}).then(function(){$('t').value='';load()}).catch(function(){alert('Не се изпрати')})};
+function beep(){try{var c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();o.stop(c.currentTime+.3)}catch(e){}}
+function filter(){var q=$('q').value.toLowerCase();[].forEach.call($('list').children,function(e){e.hidden=e.textContent.toLowerCase().indexOf(q)<0})}
+function link(t,u){var x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener noreferrer';x.style.marginRight='12px';return x}
+function visits(){api('?v=1').then(function(d){if(sid||tab!=='v')return;$('lg').hidden=true;$('one').hidden=true;var box=$('list');box.hidden=false;box.textContent='';
+d.forEach(function(v){var p=el('p','',time(v.at)+'\nIP: '+v.ip+' — '+v.city+' '+v.country+(v.lat!=null?'\nТочност: около '+Math.round(v.acc)+' м':'\nБез точно местоположение')+'\n');
+if(v.lat!=null)p.appendChild(link('Карта','https://maps.google.com/?q='+v.lat+','+v.lng));
+p.appendChild(link('Провери IP','https://ipinfo.io/'+encodeURIComponent(v.ip)));
+var c=el('button','',v.blocked?'Отблокирай':'Блокирай');c.onclick=function(){api('',{method:'POST',body:JSON.stringify({block:v.ip,on:!v.blocked})}).then(visits)};p.appendChild(c);
+var m=el('button','','Чат');m.onclick=function(){tab='c';sid=v.sid;load()};p.appendChild(m);box.appendChild(p)});filter()})}
+$('tc').onclick=function(){tab='c';sid=null;load()};$('tv').onclick=function(){tab='v';sid=null;load()};$('q').oninput=filter;
+['Здравейте! Къде точно се намирате?','Тръгваме към вас.','Обадете ни се на 0882 146 686.'].forEach(function(t){var b=el('button','',t);b.type='button';b.onclick=function(){$('t').value=t};$('quick').appendChild(b)});
+setInterval(load,5000);load();
+</script>
