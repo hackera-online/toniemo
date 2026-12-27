@@ -1,0 +1,19 @@
+# Wrangler config and Worker source must not be public files.
+.assetsignore
+.gitignore
+.wrangler
+.dev.vars
+.dev.vars.*
+node_modules
+.git
+.DS_Store
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+worker.js
+functions
+CLOUDFLARE.md
+CNAME
+schema.sql
+package.json
+package-lock.json
