@@ -1,0 +1,22 @@
+{
+  // Existing Cloudflare Worker that serves toniemo-auto.com.
+  "name": "toniemo",
+  "main": "./worker.js",
+  "compatibility_date": "2026-12-27",
+  // Static pages stay at the repo root so they can still be uploaded in the GitHub web UI.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // No database_id here: Wrangler reuses the existing `DB` binding or the D1
+  // database named toniemo-chat. Do not invent an ID. ADMIN_KEY stays a dashboard secret.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "toniemo-chat"
+    }
+  ]
+}
