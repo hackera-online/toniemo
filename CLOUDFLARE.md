@@ -14,8 +14,9 @@ HTML страниците остават в корена на хранилище
    - Ако няма, създай база с име `toniemo-chat`.
 2. Отвори базата → Console и изпълни целия `schema.sql`. Ако таблиците вече съществуват, пусни го пак — командите са `IF NOT EXISTS`.
 3. Workers & Pages → Worker `toniemo` → Settings → Bindings.
-   - Добави D1 binding: Variable name `DB` → база `toniemo-chat`.
+   - Production: D1 binding Variable name `DB` → база `toniemo-chat`.
    - `wrangler.jsonc` вече очаква binding `DB` към база `toniemo-chat`. Не измисляй database ID в хранилището.
+   - Pull request preview-ите нямат тази база, докато не се сложи отделен Preview D1. Статичните страници пак се отварят.
 4. Settings → Variables and Secrets:
    - Secret `ADMIN_KEY` = дълга парола (латински букви и цифри).
    - Не записвай паролата в GitHub.

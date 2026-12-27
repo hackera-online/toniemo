@@ -18,5 +18,8 @@
       "binding": "DB",
       "database_name": "toniemo-chat"
     }
-  ]
+  ],
+  // Workers Builds runs `npx wrangler preview` on pull requests.
+  // The block can be empty: Previews do not inherit the production D1 binding.
+  "previews": {}
 }
